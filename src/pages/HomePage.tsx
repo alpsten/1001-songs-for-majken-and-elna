@@ -36,32 +36,9 @@ export default function HomePage() {
             <span className="tape-piece tape-tr" />
             <span className="tape-piece tape-bl" />
             <span className="tape-piece tape-br" />
-            <h1 className="text-center leading-none">
-              <span
-                className="block"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontStyle: "italic",
-                  fontSize: "clamp(4.5rem, 15vw, 7.5rem)",
-                  color: "var(--color-postit-ink)",
-                }}
-              >
-                1001
-              </span>
-              <span
-                className="mt-3 block"
-                style={{
-                  fontFamily: "var(--font-ui)",
-                  fontSize: "0.8rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.3em",
-                  textTransform: "uppercase",
-                  color: "var(--color-postit-ink)",
-                  opacity: 0.7,
-                }}
-              >
-                Songs for Majken and Elna
-              </span>
+            <h1 className="hero-title text-center leading-none">
+              <span className="hero-title-num block">1001</span>
+              <span className="hero-title-label mt-3 block">Songs for Majken and Elna</span>
             </h1>
           </div>
 

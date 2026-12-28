@@ -3,10 +3,13 @@ import rough from "roughjs"
 
 const generator = rough.generator()
 
+// All paper is the same cream stock as the Song of the Day card now
+// (matches --color-card in global.css); the color prop is kept so callers
+// and their seeded picks don't change.
 const fillByColor: Record<string, string> = {
-  yellow: "#d7bd63",
-  pink: "#cf9c8f",
-  mint: "#96a988",
+  yellow: "#ece0c5",
+  pink: "#ece0c5",
+  mint: "#ece0c5",
 }
 
 type RoughNoteProps = {

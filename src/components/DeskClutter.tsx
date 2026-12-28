@@ -218,7 +218,10 @@ export default function DeskClutter() {
               position: "absolute",
               width: item.width,
               height: item.height,
-              borderRadius: item.round ? item.roundRadius : "0",
+              // Every post-it has square corners now. `round`/`roundRadius`
+              // are still drawn above only so the seeded layout of the
+              // rest of the clutter doesn't shift.
+              borderRadius: "0",
             }}
           >
             {item.folded && <span className="postit-fold" />}

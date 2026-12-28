@@ -5,6 +5,7 @@ import { contentTilt } from "../lib/postitTilt"
 import { crinkleAngles } from "../lib/crinkle"
 import { postitColors } from "../lib/postitColors"
 import { getPostitShape } from "../lib/postitShape"
+import { topCenterTapeStyles } from "../lib/fastenerCorners"
 import PostitBase from "./PostitBase"
 import Fastener from "./Fastener"
 
@@ -61,7 +62,10 @@ export default function BrowseRow({ to, seedKey, children }: BrowseRowProps) {
       <PostitBase shape={shape} size="auto" colorVar={`var(--color-postit-${color})`} className={postitClassName}>
         {children}
       </PostitBase>
-      <Fastener seedKey={seedKey} />
+      {/* One strip of tape at the top center on every note: the mix of
+          corner pairs, four corners and side strips looked too cluttered
+          across a full page of notes. */}
+      <Fastener seedKey={seedKey} pool={topCenterTapeStyles} />
     </Link>
   )
 }

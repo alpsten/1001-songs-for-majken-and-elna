@@ -5,7 +5,8 @@
 // ×1-4, round) — cutCornerClipPath() and PostitBase.tsx's fold rendering
 // still handle all of them correctly — but `treatments` (the array
 // getPostitShape() actually picks from) was pruned down to just `sharp`/
-// `round`. Feedback was the cut/fold corners were too busy across a whole
+// `round`, and later to `sharp` only (every post-it has square corners,
+// none rounded, on request). Feedback was the cut/fold corners were too busy across a whole
 // page of notes; simplifying the *selection* rather than deleting the
 // cut/fold code keeps the capability available if that changes again.
 // "Torn" and "rough" remain separate whole-note render styles layered on
@@ -22,7 +23,7 @@ export type Treatment =
 export type Corner = "tl" | "tr" | "bl" | "br"
 
 export const bases: Base[] = ["square", "rect-wide", "rect-tall"]
-export const treatments: Treatment[] = ["sharp", "round"]
+export const treatments: Treatment[] = ["sharp"]
 
 const allCorners: Corner[] = ["tl", "tr", "bl", "br"]
 

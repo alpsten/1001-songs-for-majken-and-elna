@@ -44,15 +44,43 @@
      for Tailwind's scanner to count them as "used". A plain :root
      block isn't subject to that pruning, so it's always emitted in full
      regardless of which other files happen to be on disk. */
-  --color-postit-yellow: #d7bd63;
-  --color-postit-pink: #cf9c8f;
-  --color-postit-mint: #96a988;
-  --color-postit-blue: #7f9cae;
-  --color-postit-lavender: #a996b8;
-  --color-postit-peach: #d99b6c;
-  --color-postit-beige: #cbb98c;
-  --color-postit-white: #efe7d4;
-  --color-postit-grey: #98917f;
+  /* Every sheet of paper on the site is the same cream stock as the Song
+     of the Day card. The post-it color names are kept (components still
+     pick one per note, often at runtime via var(--color-postit-${x})),
+     but they all resolve to that cream now. The original palette, to
+     bring color back: yellow #d7bd63, pink #cf9c8f, mint #96a988,
+     blue #7f9cae, lavender #a996b8, peach #d99b6c, beige #cbb98c,
+     white #efe7d4, grey #98917f. */
+  --color-postit-yellow: var(--color-card);
+  --color-postit-pink: var(--color-card);
+  --color-postit-mint: var(--color-card);
+  --color-postit-blue: var(--color-card);
+  --color-postit-lavender: var(--color-card);
+  --color-postit-peach: var(--color-card);
+  --color-postit-beige: var(--color-card);
+  --color-postit-white: var(--color-card);
+  --color-postit-grey: var(--color-card);
+
+  /* The few deliberately colored pieces of paper (home title note and
+     the nav cards) use the original post-it colors directly. */
+  --color-tint-yellow: #d7bd63;
+  --color-tint-green: #96a988;
+  --color-tint-pink: #cf9c8f;
+  --color-tint-blue: #7f9cae;
+
+  /* Pins aren't paper, so they keep real colors. */
+  --color-pin-mint: #96a988;
+  --color-pin-pink: #cf9c8f;
+
+  /* The Song of the Day paper recipe, shared by every paper surface:
+     clearly visible ruled lines and a soft, deep drop shadow (smaller version for
+     small notes). --paper-lines-tight keeps the 1.815rem spacing that
+     post-it text rows are measured against (see .postit-base), at the
+     same line darkness as Song of the Day. */
+  --paper-lines: repeating-linear-gradient(180deg, transparent 0 2.05rem, rgba(36, 26, 13, 0.2) 2.05rem 2.1rem);
+  --paper-lines-tight: repeating-linear-gradient(0deg, transparent 0 calc(1.815rem - 0.05rem), rgba(36, 26, 13, 0.2) calc(1.815rem - 0.05rem) 1.815rem);
+  --paper-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(0, 0, 0, 0.05);
+  --paper-shadow-sm: 0 14px 28px -14px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(0, 0, 0, 0.05);
   --color-postit-ink: #2a2013;
 
   /* Reusable paper-grain noise, shared by the page background and every
@@ -138,7 +166,7 @@ a { color: var(--color-accent); }
 .nav-link {
   position: relative;
   border: 1px solid var(--color-card-line);
-  border-radius: 0.25rem;
+  border-radius: 0;
   background-color: var(--color-card);
   background-image: var(--paper-grain);
   background-blend-mode: overlay;
@@ -163,7 +191,7 @@ a { color: var(--color-accent); }
 .nav-mark {
   display: inline-flex;
   padding: 0.6rem 1.1rem;
-  background-color: var(--color-postit-yellow);
+  background-color: var(--color-tint-yellow);
   color: var(--color-postit-ink);
   text-decoration: none;
   transform: rotate(-1.4deg);
@@ -174,9 +202,11 @@ a { color: var(--color-accent); }
    .nav-mark/.nav-link. */
 .nav-mark-text {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 /* Hover used to rotate the card flat and lift it — feedback was that a
@@ -205,48 +235,14 @@ a { color: var(--color-accent); }
   pointer-events: none;
 }
 
-/* Four different hand-drawn line styles, one per card, rather than the
-   same wavy squiggle under everything — feedback was that all four
-   cards having an identical hover cue made them read as one repeated
-   effect instead of four distinct things being hovered. The wordmark
-   gets its own bolder double-wave (it's the one card that never has an
-   "active" state to distinguish from hover, so it only needs one
-   treatment); Songs/Artists/Explore each get a genuinely different
-   stroke shape — zigzag, a scratchy double-stroke, a broken dashed line
-   — not just a recolor of the same path. */
-.nav-mark-text::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 2.2 Q1.5 0.2 3 2.2 T6 2.2 T9 2.2 T12 2.2' fill='none' stroke='%236b5a3d' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M0 4.4 Q1.5 2.4 3 4.4 T6 4.4 T9 4.4 T12 4.4' fill='none' stroke='%236b5a3d' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 12px 6px;
-}
-
-/* Songs — zigzag */
-.nav-links > .nav-link:nth-child(1) .nav-link-text::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 5 L3.5 1 L7 5 L10.5 1 L14 5' fill='none' stroke='%236b5a3d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+/* One shared hand-drawn zigzag under every nav card, in the same dark
+   ink as the text: it appears on hover and stays on the current page,
+   with no color change for either (the text doesn't change color
+   either). */
+.nav-mark-text::after,
+.nav-link-text::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 5 L3.5 1 L7 5 L10.5 1 L14 5' fill='none' stroke='%232a2013' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-size: 14px 6px;
-}
-
-.nav-links > .nav-link:nth-child(1).nav-link-active .nav-link-text::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 5 L3.5 1 L7 5 L10.5 1 L14 5' fill='none' stroke='%23a8492f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* Artists — scratchy double-stroke */
-.nav-links > .nav-link:nth-child(2) .nav-link-text::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 2 Q1.8 0.3 3.5 2 T7 2 T10.5 2 T14 2' fill='none' stroke='%236b5a3d' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M0 4.6 Q1.8 6.2 3.5 4.6 T7 4.6 T10.5 4.6 T14 4.6' fill='none' stroke='%236b5a3d' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 14px 6px;
-}
-
-.nav-links > .nav-link:nth-child(2).nav-link-active .nav-link-text::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0 2 Q1.8 0.3 3.5 2 T7 2 T10.5 2 T14 2' fill='none' stroke='%23a8492f' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M0 4.6 Q1.8 6.2 3.5 4.6 T7 4.6 T10.5 4.6 T14 4.6' fill='none' stroke='%23a8492f' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-
-/* Explore — broken dashed line */
-.nav-links > .nav-link:nth-child(3) .nav-link-text::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0.5 4 L4.5 3.2 M8 4.3 L12 3.4' fill='none' stroke='%236b5a3d' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 14px 6px;
-}
-
-.nav-links > .nav-link:nth-child(3).nav-link-active .nav-link-text::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='6' viewBox='0 0 14 6'%3E%3Cpath d='M0.5 4 L4.5 3.2 M8 4.3 L12 3.4' fill='none' stroke='%23a8492f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .nav-mark:hover .nav-mark-text::after,
@@ -257,23 +253,6 @@ a { color: var(--color-accent); }
 .nav-mark:hover,
 .nav-link:hover {
   box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.75);
-}
-
-.nav-mark-index {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-.nav-mark-label {
-  font-family: var(--font-ui);
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-postit-ink);
-  opacity: 0.7;
 }
 
 .nav-links {
@@ -304,30 +283,43 @@ a { color: var(--color-accent); }
   transform: rotate(-1.2deg);
 }
 
+/* Each nav card is its own colored post-it: Home yellow (on .nav-mark
+   above), Songs green, Artists pink, Explore blue. Text is dark ink on
+   all of them and never changes color; the current page is marked only
+   by its zigzag underline staying visible. */
+.nav-links > .nav-link:nth-child(1) {
+  background-color: var(--color-tint-green);
+}
+
+.nav-links > .nav-link:nth-child(2) {
+  background-color: var(--color-tint-pink);
+}
+
+.nav-links > .nav-link:nth-child(3) {
+  background-color: var(--color-tint-blue);
+}
+
+.nav-link,
+.nav-link:hover,
+.nav-link-active {
+  color: var(--color-postit-ink);
+}
+
 .nav-links > .nav-link:nth-child(3) {
   transform: rotate(0.8deg);
 }
 
-.nav-link:hover {
-  color: var(--color-card-ink);
-}
 
 .nav-link:focus-visible {
   outline: 1px solid var(--color-card-accent);
   outline-offset: 4px;
 }
 
-.nav-link-active {
-  color: var(--color-card-accent);
-}
 
-/* Always-on, distinct from the muted hover one above — the per-card
-   accent-colored background-image is set by the nth-child rules above
-   (same shape as that card's hover line, just recolored); this just
-   forces it visible regardless of hover, so hovering the already-active
-   link doesn't fade it back out. (The base rule was previously missing
-   `content`/`position`, so none of this ever actually rendered — fixed
-   as part of the same pass this comment was written in.) */
+/* Always-on on the active page: the zigzag set above is forced visible
+   regardless of hover, so hovering the already-active card doesn't fade
+   it back out. */
+.nav-mark-active .nav-mark-text::after,
 .nav-link-active .nav-link-text::after {
   opacity: 1;
 }
@@ -432,12 +424,47 @@ a { color: var(--color-accent); }
   display: inline-block;
   padding: 2rem 3.2rem 2.3rem;
   border: 1px solid var(--color-card-line);
-  border-radius: 0.3rem;
-  background-color: var(--color-postit-yellow);
-  background-image: var(--paper-grain);
-  background-blend-mode: overlay;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 0;
+  /* The one exception to the all-cream paper: the home page title note
+     keeps the original post-it yellow. */
+  background-color: var(--color-tint-yellow);
+  background-image: var(--paper-lines), var(--paper-grain);
+  background-blend-mode: normal, overlay;
+  box-shadow: var(--paper-shadow);
   transform: rotate(-1.1deg);
+}
+
+/* "1001" and the label under it are sized from one value so the two
+   lines keep the same proportion at every screen size (1001 ≈ 85% of
+   the label's width). Ratios come from the fonts' own glyph widths: "1001" in
+   Instrument Serif italic is 1.42em wide; the label in Space Mono bold
+   with 0.2em tracking is about 20.1em wide. */
+.hero-title {
+  --hero-num: clamp(6.3rem, 30vw, 9.5rem);
+}
+
+.hero-title-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--hero-num);
+  color: var(--color-postit-ink);
+}
+
+.hero-title-label {
+  font-family: var(--font-ui);
+  font-size: calc(var(--hero-num) * 0.084);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-postit-ink);
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .hero-postit {
+    padding: 1.8rem 1.5rem 2rem;
+  }
 }
 
 .tape-piece {
@@ -542,19 +569,19 @@ a { color: var(--color-accent); }
   transform: rotate(0deg) translateY(-3px);
 }
 
+/* Top padding nudges the text down onto the ruled lines; it's the one
+   value to adjust if they drift apart. */
 .sotd-card-body {
-  padding: 1.7rem 1.9rem 1.9rem;
+  padding: 2rem 1.9rem 1.9rem;
   width: 100%;
   border: 1px solid var(--color-card-line);
-  border-radius: 0.2rem;
+  border-radius: 0;
   background-color: var(--color-card);
   background-image:
-    repeating-linear-gradient(180deg, transparent 0 2.05rem, rgba(36, 26, 13, 0.05) 2.05rem 2.1rem),
+    var(--paper-lines),
     var(--paper-grain);
   background-blend-mode: normal, overlay;
-  box-shadow:
-    0 30px 60px -20px rgba(0, 0, 0, 0.65),
-    0 2px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: var(--paper-shadow);
   text-align: left;
 }
 
@@ -673,7 +700,7 @@ a { color: var(--color-accent); }
   z-index: 200;
   overflow: hidden;
   border: 1px solid var(--color-card-line);
-  border-radius: 0.3rem;
+  border-radius: 0;
   background-color: var(--color-card);
   background-image: var(--paper-grain);
   background-blend-mode: overlay;
@@ -874,11 +901,11 @@ a { color: var(--color-accent); }
      is its own bespoke implementation, not routed through PostitBase, so
      it needs its own copy rather than inheriting the shared one. */
   background-image:
-    repeating-linear-gradient(0deg, transparent 0 calc(1.815rem - 1px), rgba(40, 30, 15, 0.3) calc(1.815rem - 1px) 1.815rem),
+    var(--paper-lines-tight),
     var(--paper-grain);
   background-position: 0 0.5rem;
   background-blend-mode: normal, overlay;
-  box-shadow: 0 24px 46px -20px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--paper-shadow);
 }
 
 .title-postit .detail-title {
@@ -972,16 +999,16 @@ a { color: var(--color-accent); }
   position: relative;
   padding: 1.1rem 1.3rem;
   border: 1px solid var(--color-card-line);
-  border-radius: 0.2rem;
+  border-radius: 0;
   background-color: var(--color-card);
-  background-image: var(--paper-grain);
-  background-blend-mode: overlay;
+  background-image: var(--paper-lines), var(--paper-grain);
+  background-blend-mode: normal, overlay;
   color: var(--color-card-ink);
   font-family: var(--font-display);
   font-size: 1.15rem;
   line-height: 1.55;
   transform: rotate(0.35deg);
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--paper-shadow);
 }
 
 /* The whyItMatters note is treated as a tossed-down, taped-in card —
@@ -1016,13 +1043,13 @@ a { color: var(--color-accent); }
   position: relative;
   padding: 1.5rem 1.5rem 1.6rem;
   border: 1px solid var(--color-card-line);
-  border-radius: 0.3rem;
+  border-radius: 0;
   background-color: var(--color-card);
-  background-image: var(--paper-grain);
-  background-blend-mode: overlay;
+  background-image: var(--paper-lines), var(--paper-grain);
+  background-blend-mode: normal, overlay;
   color: var(--color-card-ink);
   transform: rotate(-0.35deg);
-  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--paper-shadow);
 }
 
 .detail-panel::before {
@@ -1043,7 +1070,7 @@ a { color: var(--color-accent); }
 }
 
 .detail-stack > .detail-panel:nth-of-type(2)::before {
-  background: var(--color-postit-mint);
+  background: var(--color-pin-mint);
 }
 
 .detail-stack > .detail-panel:nth-of-type(3) {
@@ -1051,7 +1078,7 @@ a { color: var(--color-accent); }
 }
 
 .detail-stack > .detail-panel:nth-of-type(3)::before {
-  background: var(--color-postit-pink);
+  background: var(--color-pin-pink);
 }
 
 .detail-panel-copy {
@@ -1271,11 +1298,11 @@ a { color: var(--color-accent); }
   position: relative;
   padding: 0.75rem 1.4rem;
   border: 1px solid var(--color-card-line);
-  border-radius: 0.15rem 0.55rem 0.15rem 0.55rem;
+  border-radius: 0;
   background-color: var(--color-postit-mint);
   background-image: var(--paper-grain);
   background-blend-mode: overlay;
-  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--paper-shadow-sm);
   transform: rotate(-1.4deg);
 }
 
@@ -1381,7 +1408,7 @@ a { color: var(--color-accent); }
   max-width: 100%;
   color: inherit;
   text-decoration: none;
-  border-radius: 0.3rem;
+  border-radius: 0;
   /* Rotation lives here, on the wrapper, not on .browse-row-postit —
      tape is a *sibling* of the note (§5.2's clip-path caveat), so if
      only the note itself rotated, tape's fixed rem offsets stayed
@@ -1517,7 +1544,7 @@ a { color: var(--color-accent); }
     linear-gradient(var(--crinkle-a, 115deg), transparent 30%, rgba(255, 255, 255, 0.1) 42%, transparent 54%),
     linear-gradient(var(--crinkle-b, 200deg), transparent 40%, rgba(0, 0, 0, 0.14) 50%, transparent 62%),
     linear-gradient(var(--crinkle-c, 65deg), transparent 55%, rgba(255, 255, 255, 0.08) 66%, transparent 78%),
-    repeating-linear-gradient(0deg, transparent 0 calc(1.815rem - 1px), rgba(40, 30, 15, 0.3) calc(1.815rem - 1px) 1.815rem),
+    var(--paper-lines-tight),
     var(--paper-grain);
   background-position: 0 0, 0 0, 0 0, 0 0.5rem, 0 0;
   background-blend-mode: soft-light, multiply, soft-light, normal, overlay;
@@ -1551,14 +1578,16 @@ a { color: var(--color-accent); }
   display: inline-flex;
   align-items: center;
   border: none;
-  border-radius: 0.1rem 0.55rem 0.1rem 0.55rem;
-  background: var(--color-postit-yellow);
+  border-radius: 0;
+  background-color: var(--color-postit-yellow);
+  background-image: var(--paper-grain);
+  background-blend-mode: overlay;
   color: var(--color-postit-ink);
   font-family: var(--font-display);
   font-style: italic;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(0, 0, 0, 0.05);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
@@ -1576,20 +1605,20 @@ a { color: var(--color-accent); }
 
 .artist-tree-tag:nth-child(3n),
 .tag-postit:nth-child(3n) {
-  background: var(--color-postit-mint);
+  background-color: var(--color-postit-mint);
   transform: rotate(1.8deg);
 }
 
 .artist-tree-tag:nth-child(3n + 1),
 .tag-postit:nth-child(3n + 1) {
-  background: var(--color-postit-pink);
+  background-color: var(--color-postit-pink);
   transform: rotate(-1.2deg);
 }
 
 .artist-tree-tag:hover,
 .tag-postit:hover {
   transform: rotate(0deg) translateY(-2px);
-  box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(0, 0, 0, 0.05);
 }
 
 .artist-tree-tag:focus-visible,
@@ -1655,7 +1684,7 @@ a { color: var(--color-accent); }
 
 .desk-postit {
   position: absolute;
-  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--paper-shadow-sm);
   background-image: var(--paper-grain);
   background-blend-mode: overlay;
 }
@@ -1755,9 +1784,9 @@ a { color: var(--color-accent); }
    changes again. */
 .postit-base {
   position: relative;
-  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--paper-shadow-sm);
   background-image:
-    repeating-linear-gradient(0deg, transparent 0 calc(1.815rem - 1px), rgba(40, 30, 15, 0.3) calc(1.815rem - 1px) 1.815rem),
+    var(--paper-lines-tight),
     var(--paper-grain);
   background-position: 0 0.5rem;
   background-blend-mode: normal, overlay;
@@ -1785,12 +1814,9 @@ a { color: var(--color-accent); }
     gap: 0.75rem;
   }
 
-  .nav-mark-label {
-    display: none;
-  }
-
-  .nav-mark-index {
-    font-size: 1.3rem;
+  .nav-mark-text {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
   }
 
   .nav-links {

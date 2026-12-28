@@ -7,11 +7,12 @@ export default function Nav() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50">
       <div className="nav-shell">
-        <NavLink to="/" end className="nav-mark">
-          <span className="nav-mark-text">
-            <span className="nav-mark-index">1001</span>
-            <span className="nav-mark-label">Songs for Majken and Elna</span>
-          </span>
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) => (isActive ? "nav-mark nav-mark-active" : "nav-mark")}
+        >
+          <span className="nav-mark-text">Home</span>
         </NavLink>
         <div className="nav-links">
           <NavLink to="/songs" className={linkClass}>

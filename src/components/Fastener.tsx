@@ -1,6 +1,12 @@
 import { hashString, pickFrom } from "../lib/hash"
-import { tapeStyles, type TapeStyle } from "../lib/fastenerCorners"
+import { topCenterTapeStyles, type TapeStyle } from "../lib/fastenerCorners"
 
+// Every note on the site is taped only at the top now: one strip, top
+// center, by default. (The home page title note, with its four corners
+// of tape, is the one exception, and doesn't use this component.) The
+// other placements below are kept so a caller can still opt into them
+// with `pool`.
+//
 // Shared fastener decision for BrowseRow and StatusPostit — see
 // docs/DESIGN_SYSTEM.md §5.2. A content-tier note gets one of four tape
 // placements, hashed per item. Every option anchors the note at two
@@ -22,14 +28,14 @@ import { tapeStyles, type TapeStyle } from "../lib/fastenerCorners"
 
 type FastenerProps = {
   seedKey: string
-  /** Restricts which styles get hashed over — defaults to all four.
+  /** Restricts which styles get hashed over — defaults to top-center only.
    *  ThemesPage.tsx's TagCard/ExploreCategoryCard pass
    *  `topCenterTapeStyles` here on direct request for top-only tape, no
    *  sides/all-four/top-both. */
   pool?: readonly TapeStyle[]
 }
 
-export default function Fastener({ seedKey, pool = tapeStyles }: FastenerProps) {
+export default function Fastener({ seedKey, pool = topCenterTapeStyles }: FastenerProps) {
   switch (pickFrom(pool, hashString(seedKey + "|tape-style"))) {
     case "top-center":
       return <span className="tape-piece tape-top-center" />
