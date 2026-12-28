@@ -6,7 +6,7 @@ import "./styles/global.css"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter basename="/1001-songs-for-majken">
+    <BrowserRouter basename="/1001-songs-for-majken-and-elna">
       <App />
     </BrowserRouter>
   </StrictMode>

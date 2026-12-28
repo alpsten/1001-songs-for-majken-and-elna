@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/1001-songs-for-majken/',
+  base: '/1001-songs-for-majken-and-elna/',
   plugins: [react(), tailwindcss()],
 })
