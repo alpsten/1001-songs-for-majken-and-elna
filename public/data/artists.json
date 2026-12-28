@@ -925,6 +925,14 @@
     "spotifyId": "5sm0jQ1mq0dusiLtDJ2b4R"
   },
   {
+    "id": "artist-erik-henebratt",
+    "slug": "erik-henebratt",
+    "name": "Erik Henebratt",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "1PkVYXzvI8SllFkqPrBRsG"
+  },
+  {
     "id": "artist-erykah-badu",
     "slug": "erykah-badu",
     "name": "Erykah Badu",
@@ -1067,6 +1075,14 @@
     "spotifyId": "2WKdxPFRD7IqZvlIAvhMgY"
   },
   {
+    "id": "artist-gabrielle",
+    "slug": "gabrielle",
+    "name": "GABRIELLE",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "7rftfGIYEeZ79sLb58ZBDi"
+  },
+  {
     "id": "artist-gang-starr",
     "slug": "gang-starr",
     "name": "Gang Starr",
@@ -1197,6 +1213,14 @@
     ],
     "summary": "[No memory added]",
     "spotifyId": "3RTzAwFprBqiskp550eSJX"
+  },
+  {
+    "id": "artist-hooja",
+    "slug": "hooja",
+    "name": "Hooja",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "054fVwphDX8QB8Pm7IjRcL"
   },
   {
     "id": "artist-howie-day",
@@ -1419,6 +1443,14 @@
     "spotifyId": "5K4W6rqBFWDnAN6FQUkS6x"
   },
   {
+    "id": "artist-kapten-rod",
+    "slug": "kapten-rod",
+    "name": "Kapten Röd",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "4G2UDRhQLUDq0f93giGYwA"
+  },
+  {
     "id": "artist-kasbo",
     "slug": "kasbo",
     "name": "Kasbo",
@@ -1527,6 +1559,14 @@
     "spotifyId": "1HY2Jd0NmPuamShAr6KMms"
   },
   {
+    "id": "artist-lazlo-bane",
+    "slug": "lazlo-bane",
+    "name": "Lazlo Bane",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "2jI9rHOuUAPJEULovOfgyB"
+  },
+  {
     "id": "artist-lebo-m",
     "slug": "lebo-m",
     "name": "Lebo M",
@@ -1580,6 +1620,14 @@
     "spotifyId": "68QvqbdqwqqjW39YpUJHdG"
   },
   {
+    "id": "artist-ll-cool-j",
+    "slug": "ll-cool-j",
+    "name": "LL COOL J",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "1P8IfcNKwrkQP5xJWuhaOC"
+  },
+  {
     "id": "artist-logic",
     "slug": "logic",
     "name": "Logic",
@@ -1587,7 +1635,8 @@
       "hip-hop",
       "rap"
     ],
-    "summary": "[No memory added]"
+    "summary": "[No memory added]",
+    "spotifyId": "4xRYI6VqpkE3UwrDrAZL8L"
   },
   {
     "id": "artist-lorde",
@@ -1759,6 +1808,14 @@
     "summary": "[No memory added]"
   },
   {
+    "id": "artist-men-at-work",
+    "slug": "men-at-work",
+    "name": "Men At Work",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "0f3EsoviYnRKTkmayI3cux"
+  },
+  {
     "id": "artist-meredith-brooks",
     "slug": "meredith-brooks",
     "name": "Meredith Brooks",
@@ -1807,6 +1864,14 @@
     "genreTags": [],
     "summary": "[No memory added]",
     "spotifyId": "0kbYTNQb4Pb1rPbbaF0pT4"
+  },
+  {
+    "id": "artist-miriam-bryant",
+    "slug": "miriam-bryant",
+    "name": "Miriam Bryant",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "2zd9YxlsQvA5mkZ1NarYVQ"
   },
   {
     "id": "artist-miriam-makeba",
@@ -2539,6 +2604,14 @@
     "spotifyId": "06HL4z0CvFAxyc27GXpf02"
   },
   {
+    "id": "artist-tears-for-fears",
+    "slug": "tears-for-fears",
+    "name": "Tears For Fears",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "4bthk9UfsYUYdcFyqxmSUU"
+  },
+  {
     "id": "artist-ted-gardestad",
     "slug": "ted-gardestad",
     "name": "Ted Gärdestad",
@@ -2665,6 +2738,14 @@
       "synth-pop"
     ],
     "summary": "[No memory added]"
+  },
+  {
+    "id": "artist-the-mamas-and-the-papas",
+    "slug": "the-mamas-and-the-papas",
+    "name": "The Mamas & The Papas",
+    "genreTags": [],
+    "summary": "[No memory added]",
+    "spotifyId": "1bs7HoMkSyQwcobCpE9KpN"
   },
   {
     "id": "artist-the-notorious-big",

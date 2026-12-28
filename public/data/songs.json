@@ -512,6 +512,32 @@
     "story": ""
   },
   {
+    "id": "song-alska-nan",
+    "slug": "alska-nan",
+    "title": "Älska nån",
+    "artistIds": [
+      "artist-erik-henebratt",
+      "artist-cleo",
+      "artist-academics"
+    ],
+    "album": "Älska nån",
+    "year": 2018,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-11-01",
+    "status": "published",
+    "spotifyId": "0sp6n9gIKb2FpIPFFPm1jQ",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/0sp6n9gIKb2FpIPFFPm1jQ",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
     "id": "song-american-pie",
     "slug": "american-pie",
     "title": "American Pie",
@@ -1240,6 +1266,30 @@
       {
         "label": "Spotify",
         "url": "https://open.spotify.com/track/119c93MHjrDLJTApCVGpvx",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
+    "id": "song-california-dreamin-mono-version",
+    "slug": "california-dreamin-mono-version",
+    "title": "California Dreamin' - Mono Version",
+    "artistIds": [
+      "artist-the-mamas-and-the-papas"
+    ],
+    "album": "If You Can Believe Your Eyes And Ears (Mono Version)",
+    "year": 1966,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-09-14",
+    "status": "published",
+    "spotifyId": "6pwhPuPd4JEv4XeJDUpxBt",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/6pwhPuPd4JEv4XeJDUpxBt",
         "kind": "spotify"
       }
     ],
@@ -1987,6 +2037,30 @@
     "story": ""
   },
   {
+    "id": "song-down-under",
+    "slug": "down-under",
+    "title": "Down Under",
+    "artistIds": [
+      "artist-men-at-work"
+    ],
+    "album": "Business As Usual",
+    "year": 1981,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-10-06",
+    "status": "published",
+    "spotifyId": "3ZZq9396zv8pcn5GYVhxUi",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/3ZZq9396zv8pcn5GYVhxUi",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
     "id": "song-dreams",
     "slug": "dreams",
     "title": "Dreams",
@@ -2118,6 +2192,30 @@
       {
         "label": "Spotify",
         "url": "https://open.spotify.com/track/1JSTJqkT5qHq8MDJnJbRE1",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
+    "id": "song-everybody-wants-to-rule-the-world",
+    "slug": "everybody-wants-to-rule-the-world",
+    "title": "Everybody Wants To Rule The World",
+    "artistIds": [
+      "artist-tears-for-fears"
+    ],
+    "album": "Songs From The Big Chair (Super Deluxe Edition)",
+    "year": 1985,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-10-27",
+    "status": "published",
+    "spotifyId": "4RvWPyQ5RL0ao9LPZeSouE",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/4RvWPyQ5RL0ao9LPZeSouE",
         "kind": "spotify"
       }
     ],
@@ -3010,6 +3108,30 @@
     "story": ""
   },
   {
+    "id": "song-holding-out-for-a-hero-from-footloose-soundtrack",
+    "slug": "holding-out-for-a-hero-from-footloose-soundtrack",
+    "title": "Holding Out for a Hero - From \"Footloose\" Soundtrack",
+    "artistIds": [
+      "artist-bonnie-tyler"
+    ],
+    "album": "Secret Dreams and Forbidden Fire",
+    "year": 1986,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-09-23",
+    "status": "published",
+    "spotifyId": "5Hyr47BBGpvOfcykSCcaw9",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/5Hyr47BBGpvOfcykSCcaw9",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
     "id": "song-hooked-on-a-feeling",
     "slug": "hooked-on-a-feeling",
     "title": "Hooked On A Feeling",
@@ -3864,6 +3986,30 @@
     "story": ""
   },
   {
+    "id": "song-ju-mer-dom-spottar",
+    "slug": "ju-mer-dom-spottar",
+    "title": "Ju Mer Dom Spottar",
+    "artistIds": [
+      "artist-kapten-rod"
+    ],
+    "album": "Fläcken Som Aldrig Går Bort",
+    "year": 2011,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-10-16",
+    "status": "published",
+    "spotifyId": "3uVO0fpvKhuPCfGCAjJev0",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/3uVO0fpvKhuPCfGCAjJev0",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
     "id": "song-just-idag-ar-jag-stark",
     "slug": "just-idag-ar-jag-stark",
     "title": "Just idag är jag stark",
@@ -4401,6 +4547,30 @@
       {
         "label": "Spotify",
         "url": "https://open.spotify.com/track/6H3Wa6hWR9DRMzMSd4pZkT",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
+    "id": "song-mama-said-knock-you-out",
+    "slug": "mama-said-knock-you-out",
+    "title": "Mama Said Knock You Out",
+    "artistIds": [
+      "artist-ll-cool-j"
+    ],
+    "album": "Mama Said Knock You Out",
+    "year": 1990,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-10-19",
+    "status": "published",
+    "spotifyId": "6C7ZgThn6Yan5MTZdAEEFw",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/6C7ZgThn6Yan5MTZdAEEFw",
         "kind": "spotify"
       }
     ],
@@ -5032,6 +5202,30 @@
     "story": ""
   },
   {
+    "id": "song-once-upon-a-time-in-hollywood",
+    "slug": "once-upon-a-time-in-hollywood",
+    "title": "Once Upon a Time in Hollywood",
+    "artistIds": [
+      "artist-logic"
+    ],
+    "album": "Ultra 85",
+    "year": 2024,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-12-25",
+    "status": "published",
+    "spotifyId": "2iH3qLjSbjbTGK272vtZOK",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/2iH3qLjSbjbTGK272vtZOK",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
     "id": "song-one-more-time",
     "slug": "one-more-time",
     "title": "One More Time",
@@ -5096,6 +5290,30 @@
     "addedAt": "2026-03-26",
     "status": "published",
     "spotifyId": "3Otjx9ULpmWdUbkDTYDXHc",
+    "story": ""
+  },
+  {
+    "id": "song-out-of-reach",
+    "slug": "out-of-reach",
+    "title": "Out Of Reach",
+    "artistIds": [
+      "artist-gabrielle"
+    ],
+    "album": "Rise",
+    "year": 2001,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-09-14",
+    "status": "published",
+    "spotifyId": "0HKD13PLq2WicViBBhSrOl",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/0HKD13PLq2WicViBBhSrOl",
+        "kind": "spotify"
+      }
+    ],
     "story": ""
   },
   {
@@ -6340,6 +6558,30 @@
     "story": ""
   },
   {
+    "id": "song-stayin-alive-from-saturday-night-fever-soundtrack-2",
+    "slug": "stayin-alive-from-saturday-night-fever-soundtrack-2",
+    "title": "Stayin' Alive - From \"Saturday Night Fever\" Soundtrack",
+    "artistIds": [
+      "artist-bee-gees"
+    ],
+    "album": "Greatest",
+    "year": 1979,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-09-14",
+    "status": "published",
+    "spotifyId": "3mRM4NM8iO7UBqrSigCQFH",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/3mRM4NM8iO7UBqrSigCQFH",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
     "id": "song-stayin-alive-from-saturday-night-fever-soundtrack",
     "slug": "stayin-alive-from-saturday-night-fever-soundtrack",
     "title": "Stayin' Alive",
@@ -6429,6 +6671,30 @@
     "addedAt": "2026-03-26",
     "status": "published",
     "spotifyId": "6K8VQ84MqhsoakN5MjrnVR",
+    "story": ""
+  },
+  {
+    "id": "song-superman",
+    "slug": "superman",
+    "title": "Superman",
+    "artistIds": [
+      "artist-lazlo-bane"
+    ],
+    "album": "All The Time In The World",
+    "year": 2002,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-10-15",
+    "status": "published",
+    "spotifyId": "19nAFg6Mb6jXN3yxPC2sSk",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/19nAFg6Mb6jXN3yxPC2sSk",
+        "kind": "spotify"
+      }
+    ],
     "story": ""
   },
   {
@@ -7252,6 +7518,31 @@
       {
         "label": "Spotify",
         "url": "https://open.spotify.com/track/5it9RIRXDwiLpJKdce6Z7e",
+        "kind": "spotify"
+      }
+    ],
+    "story": ""
+  },
+  {
+    "id": "song-vem-fan-e-du",
+    "slug": "vem-fan-e-du",
+    "title": "VEM FAN E DU?",
+    "artistIds": [
+      "artist-hooja",
+      "artist-miriam-bryant"
+    ],
+    "album": "VEM FAN E DU?",
+    "year": 2024,
+    "genreTags": [],
+    "themeIds": [],
+    "whyItMatters": "[No memory added]",
+    "addedAt": "2026-09-22",
+    "status": "published",
+    "spotifyId": "4BliCq54T5TbxmaLdXJGEK",
+    "sourceLinks": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/4BliCq54T5TbxmaLdXJGEK",
         "kind": "spotify"
       }
     ],
