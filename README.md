@@ -1,4 +1,4 @@
-# 1001 Songs for Majken
+# 1001 Songs for Majken and Elna
 
 `1001 Songs for Majken` is a personal music archive I am building for my daughter.
 It is meant to become a long-term digital mixtape: a place for songs, artists, albums, moods, decades, and, over time, the personal stories behind why they matter.

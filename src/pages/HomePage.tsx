@@ -60,7 +60,7 @@ export default function HomePage() {
                   opacity: 0.7,
                 }}
               >
-                Songs for Majken
+                Songs for Majken and Elna
               </span>
             </h1>
           </div>

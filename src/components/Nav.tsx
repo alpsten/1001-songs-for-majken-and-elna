@@ -10,7 +10,7 @@ export default function Nav() {
         <NavLink to="/" end className="nav-mark">
           <span className="nav-mark-text">
             <span className="nav-mark-index">1001</span>
-            <span className="nav-mark-label">Songs for Majken</span>
+            <span className="nav-mark-label">Songs for Majken and Elna</span>
           </span>
         </NavLink>
         <div className="nav-links">
